@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sirui (Richard) Liang</title>
+<meta name="description" content="Sirui (Richard) Liang, applied mathematics at UCLA. Numerical algorithms for modern hardware: solvers, optimizers, and mixed precision.">
+<style>
+  :root {
+    --bg: #fbfbf9;
+    --fg: #1d1d1b;
+    --muted: #5f5f5a;
+    --line: #e4e3de;
+    --accent: #2b5d8a;
+    --card: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151514;
+      --fg: #ecebe6;
+      --muted: #a6a59e;
+      --line: #2f2f2c;
+      --accent: #8fb8de;
+      --card: #1c1c1a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.65 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 20px 80px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 4px; font-weight: 600; }
+  h2 {
+    font: 600 0.8rem/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+    margin: 48px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+  }
+  h3 { font-size: 1.1rem; margin: 0 0 2px; font-weight: 600; }
+  p { margin: 0 0 12px; }
+  .sub { color: var(--muted); margin: 0 0 16px; }
+  .links { font: 0.95rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  header { display: flex; gap: 28px; align-items: center; }
+  header img { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; flex: none; background: var(--line); }
+  @media (max-width: 560px) { header { flex-direction: column; align-items: flex-start; gap: 16px; } header img { width: 104px; height: 104px; } }
+  .question {
+    margin: 20px 0 0; padding: 14px 18px; border-left: 3px solid var(--accent);
+    background: var(--card); font-style: italic;
+  }
+  .item { margin: 0 0 32px; }
+  .meta { font: 0.88rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted); margin: 0 0 8px; }
+  .item ul { margin: 6px 0 0; padding-left: 20px; }
+  .item li { margin: 0 0 4px; }
+  figure { margin: 12px 0 0; }
+  figure img, figure video { width: 100%; border-radius: 6px; border: 1px solid var(--line); display: block; background: var(--card); }
+  figcaption { font: 0.85rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted); margin-top: 6px; }
+  .tag {
+    display: inline-block; font: 600 0.72rem/1 system-ui, sans-serif; letter-spacing: 0.04em;
+    padding: 4px 7px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); margin-left: 6px; vertical-align: 2px;
+  }
+  .pub { margin: 0 0 12px; }
+  footer { margin-top: 56px; font: 0.85rem/1.5 system-ui, sans-serif; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <!-- Replace with your photo, or delete this line -->
+  <img src="assets/photo.jpg" alt="Sirui Liang" onerror="this.remove()">
+  <div>
+    <h1>Sirui (Richard) Liang</h1>
+    <p class="sub">B.S. Applied Mathematics, UCLA (expected June 2027)</p>
+    <div class="links">
+      <a href="mailto:liangsirui1122@ucla.edu">Email</a>
+      <a href="cv.pdf">CV</a>
+      <a href="https://github.com/richard-sr-liang">GitHub</a>
+      <!-- <a href="https://scholar.google.com/...">Google Scholar</a> -->
+    </div>
+  </div>
+</header>
+
+<h2>About</h2>
+<p>
+  I am an applied mathematics student at UCLA. I came to computation from proofs of existence and uniqueness,
+  and I now work on numerical algorithms that have to run fast on real hardware: preconditioned iterative
+  solvers, multigrid, and mixed-precision methods for nonlinear, energy-based simulation.
+  I am also interested in optimization, especially the preconditioners hidden inside optimizers for neural networks.
+</p>
+<p class="question">
+  A good algorithm is good on a particular machine, not in the abstract.
+  I want to understand how algorithms should change as hardware changes, starting with where a solver really needs precision.
+</p>
+
+<h2>Research</h2>
+
+<div class="item">
+  <h3>GPU solvers for stiff mixed finite element simulation <span class="tag">ongoing</span></h3>
+  <p class="meta">Independent research, UCLA &middot; Advisor: Prof. Chenfanfu Jiang &middot; Aug 2026 &ndash; present</p>
+  <p>
+    Mixed finite element methods simulate very stiff materials robustly, but every Newton step ends in a large
+    sparse linear system, usually handed to a direct solver on the CPU. I am building a GPU solver to replace it.
+  </p>
+  <ul>
+    <li>Derived a dual formulation whose conditioning, for a uniformly stiff material, does not deteriorate as stiffness grows.</li>
+    <li>Built a multigrid-preconditioned conjugate gradient solver on the GPU, with single-precision multigrid inside a double-precision outer iteration.</li>
+    <li>Extended the solver to frictional contact (IPC) between multiple bodies.</li>
+  </ul>
+  <p class="meta">Paper in preparation.</p>
+  <!-- After the preprint is posted (and with Prof. Jiang's OK), add a figure or video:
+  <figure>
+    <video src="assets/contact.mp4" autoplay muted loop playsinline></video>
+    <figcaption>...</figcaption>
+  </figure>
+  -->
+</div>
+
+<div class="item">
+  <h3>Twists in nematic cholesteric liquid crystals</h3>
+  <p class="meta">SUAMI REU, Carnegie Mellon University &middot; Mentor: Prof. Andrew Hicks &middot; May &ndash; July 2026</p>
+  <p>
+    Finite element simulation of the Landau&ndash;de Gennes Q-tensor model with weak surface anchoring.
+    I derived metrics to tell a uniform tilt from a real twist, and found that the twist in a 3D cholesteric slab
+    collapses abruptly once the anchoring strength passes a critical value.
+  </p>
+  <figure>
+    <img src="assets/jmm-poster.png" alt="JMM 2027 poster" onerror="this.parentElement.remove()">
+    <figcaption>Poster accepted at the Joint Mathematics Meetings 2027.</figcaption>
+  </figure>
+</div>
+
+<h2>Course projects</h2>
+
+<div class="item">
+  <h3>Variable projection for neural network training</h3>
+  <p class="meta">Math 270C, Prof. Chenfanfu Jiang &middot; Spring 2026</p>
+  <p>
+    Reproduced the GNvpro method of Newman et al. in MATLAB and reimplemented it in Python,
+    then extended variable projection to attention-based feature extractors.
+  </p>
+  <figure>
+    <img src="assets/270c.png" alt="Variable projection results" onerror="this.parentElement.remove()">
+  </figure>
+</div>
+
+<div class="item">
+  <h3>Conditioning transformer surrogates for reaction&ndash;diffusion PDEs</h3>
+  <p class="meta">Math 270A, Prof. Hayden Schaeffer &middot; Spring 2026 &middot; team of five</p>
+  <p>
+    Tested whether exact physical parameters or language-model text embeddings improve autoregressive transformer
+    surrogates. I ran the main experiments, including joint vs. family-specific training and short-history tests.
+  </p>
+  <figure>
+    <img src="assets/270a.png" alt="Rollout error comparison" onerror="this.parentElement.remove()">
+  </figure>
+</div>
+
+<h2>Publications &amp; presentations</h2>
+<p class="pub">
+  P. Pant, <strong>S. Liang</strong>, X. Pan, A. Hicks.
+  &ldquo;Study of Twists in Nematic Cholesteric Liquid Crystal.&rdquo;
+  Poster, Joint Mathematics Meetings (JMM 2027), Chicago, January 2027 (accepted). All authors contributed equally.
+</p>
+<!-- After posting:
+<p class="pub">
+  <strong>S. Liang</strong>, C. Jiang. &ldquo;TITLE.&rdquo; arXiv:XXXX.XXXXX, 2026.
+</p>
+-->
+
+<footer>Last updated December 2026.</footer>
+
+</main>
+</body>
+</html>
